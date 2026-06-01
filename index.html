@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Premium Lawn Care | Blade And Grass</title>
+  <meta name="description" content="Premium lawn care by Blade And Grass – reliable service with pro results."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ══════════════════════════════════
+       TOKENS
+    ══════════════════════════════════ */
+    :root {
+      --bg:          #eaf2e7;   /* srgb 0.921569 0.94902 0.905882 */
+      --bg-lime:     #ccef7f;   /* srgb 0.803922 0.937255 0.498039 */
+      --bg-dark:     #0f2306;   /* srgb 0.0588235 0.137255 0.0235294 */
+      --green:       #21aa51;   /* srgb 0.129412 0.666667 0.317647 */
+      --green-dark:  #4e5a49;   /* srgb 0.305882 0.352941 0.286275 */
+      --green-muted: #a9b4a4;   /* srgb 0.662745 0.705882 0.643137 */
+      --card:        #fefffe;   /* srgb 0.996078 1 0.984314 */
+      --ink:         #0f2306;   /* rgb 15 35 6 */
+      --ink-light:   rgba(15,35,6,0.55);
+    }
+
+    /* ══════════════════════════════════
+       RESET
+    ══════════════════════════════════ */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Barlow',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    ul{list-style:none}
+
+    /* ══════════════════════════════════
+       PAGE ROUTING (SPA via hash)
+    ══════════════════════════════════ */
+    .page{display:none}
+    .page.active{display:block}
+
+    /* ══════════════════════════════════
+       NAVBAR  (shared)
+    ══════════════════════════════════ */
+    .navbar{
+      position:sticky;top:0;z-index:300;
+      background:var(--bg);
+      border-bottom:1px solid rgba(15,35,6,.13);
+      display:flex;align-items:center;
+      padding:0 44px;height:72px;
+    }
+    .navbar-logo{flex-shrink:0;margin-right:auto;cursor:pointer}
+    .navbar-logo img{width:58px;height:auto}
+    .navbar-links{display:flex;gap:52px;align-items:center}
+    .navbar-links a{
+      font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:400;
+      color:var(--ink);letter-spacing:.01em;cursor:pointer;transition:opacity .2s;
+    }
+    .navbar-links a:hover{opacity:.55}
+    .navbar-links a.active{text-decoration:underline;text-underline-offset:3px}
+
+    /* ══════════════════════════════════
+       FOOTER  (shared)
+    ══════════════════════════════════ */
+    .footer{
+      background:var(--bg);
+      padding:36px 44px;
+      display:flex;align-items:center;justify-content:space-between;
+      border-top:1px solid rgba(15,35,6,.08);
+    }
+    .footer-logo{cursor:pointer}
+    .footer-logo img{width:96px;height:auto}
+    .footer-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+    .footer-links{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+    .footer-links a{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+    .footer-links a:hover{opacity:.55}
+    .footer-copy{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:var(--ink);margin-top:6px}
+
+    /* ══════════════════════════════════
+       KEYFRAMES
+    ══════════════════════════════════ */
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(28px)}
+      to  {opacity:1;transform:translateY(0)}
+    }
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes winkIn{
+      0%    {clip-path:polygon(0% 50%,100% 50%,100% 50%,0% 50%);opacity:0}
+      0.1%  {opacity:1}
+      100%  {clip-path:polygon(0% 0%,100% 0%,100% 100%,0% 100%)}
+    }
+    /* Bubbles: gentle horizontal float left↔right */
+    @keyframes floatLR{
+      0%  {transform:translateX(0)}
+      50% {transform:translateX(28px)}
+      100%{transform:translateX(0)}
+    }
+    @keyframes floatRL{
+      0%  {transform:translateX(0)}
+      50% {transform:translateX(-28px)}
+      100%{transform:translateX(0)}
+    }
+    /* Marquee */
+    @keyframes marquee{
+      from{transform:translateX(0)}
+      to  {transform:translateX(-50%)}
+    }
+
+    /* ══════════════════════════════════
+       ██  HOME PAGE
+    ══════════════════════════════════ */
+
+    /* ── HERO ── */
+    .hero{
+      background:var(--bg);
+      display:grid;grid-template-columns:1fr 1fr;
+      min-height:calc(100vh - 72px);
+    }
+    .hero-left{
+      display:flex;flex-direction:column;
+      padding:72px 0 0 44px;
+    }
+    .hero-heading{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(60px,6.2vw,92px);
+      font-weight:800;line-height:.96;
+      color:var(--ink);letter-spacing:-.01em;
+      animation:fadeInUp .9s ease both;
+    }
+    .hero-forest{
+      margin-top:40px;width:100%;max-width:560px;
+      animation:fadeInUp 1.1s .15s ease both;
+      cursor:pointer;
+      transition:transform .1s ease;
+    }
+    /* Click-to-wobble animation */
+    @keyframes forestWobble{
+      0%  {transform:translateX(0) rotate(0deg)}
+      15% {transform:translateX(-18px) rotate(-3deg)}
+      35% {transform:translateX(20px) rotate(3deg)}
+      55% {transform:translateX(-14px) rotate(-2deg)}
+      72% {transform:translateX(12px) rotate(2deg)}
+      85% {transform:translateX(-6px) rotate(-1deg)}
+      100%{transform:translateX(0) rotate(0deg)}
+    }
+    .hero-forest.wobbling{
+      animation:forestWobble .7s ease both;
+    }
+    .hero-right{
+      display:flex;flex-direction:column;
+      padding:48px 44px 48px 20px;gap:32px;
+    }
+    .hero-photo{
+      border-radius:20px;overflow:hidden;
+      animation:fadeInUp .9s .1s ease both;
+    }
+    .hero-photo img{width:100%;height:auto}
+    .hero-body{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(18px,1.9vw,26px);font-weight:700;
+      line-height:1.4;color:var(--ink);
+      animation:fadeInUp 1s .25s ease both;
+    }
+
+    /* ── SERVICES LIST ── */
+    .services-sec{background:var(--bg);padding:100px 44px 60px}
+    .services-title{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(56px,7vw,108px);font-weight:900;
+      letter-spacing:.03em;color:var(--ink);margin-bottom:56px;
+      animation:winkIn 1.1s ease both;
+    }
+    .services-list{border-top:1.5px solid var(--ink)}
+    .services-list li{
+      border-bottom:1.5px solid var(--ink);
+      padding:14px 0 16px;
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(38px,5.2vw,74px);font-weight:800;
+      color:var(--ink);letter-spacing:.01em;
+      animation:fadeInUp .8s ease both;
+    }
+    .services-list li:nth-child(1){animation-delay:.05s}
+    .services-list li:nth-child(2){animation-delay:.15s}
+    .services-list li:nth-child(3){animation-delay:.25s}
+
+    /* ── BUBBLES STRIP ── */
+    .bubbles-strip{
+      background:var(--bg);
+      height:72px;overflow:hidden;
+      display:flex;align-items:flex-end;
+      gap:0;padding:0 44px;
+    }
+    .bubble{
+      border-radius:50% 50% 0 0;
+      flex-shrink:0;
+    }
+    /* Alternating green/dark-grey, varying sizes, LR vs RL drift */
+    .bubble:nth-child(1) {width:64px;height:50px;background:var(--green);     animation:floatLR 4.2s ease-in-out infinite;margin-right:60px}
+    .bubble:nth-child(2) {width:56px;height:44px;background:var(--green-dark); animation:floatRL 6.8s .8s ease-in-out infinite;margin-right:80px}
+    .bubble:nth-child(3) {width:66px;height:52px;background:var(--green);      animation:floatLR 5.5s .4s ease-in-out infinite;margin-right:72px}
+    .bubble:nth-child(4) {width:58px;height:46px;background:var(--green-dark); animation:floatRL 7.1s 1.4s ease-in-out infinite;margin-right:90px}
+    .bubble:nth-child(5) {width:62px;height:48px;background:var(--green);      animation:floatLR 6.0s .2s ease-in-out infinite;margin-right:76px}
+    .bubble:nth-child(6) {width:60px;height:46px;background:var(--green);      animation:floatRL 4.8s 1.0s ease-in-out infinite;margin-right:68px}
+    .bubble:nth-child(7) {width:54px;height:42px;background:var(--green-dark); animation:floatLR 7.3s .6s ease-in-out infinite;margin-right:85px}
+    .bubble:nth-child(8) {width:64px;height:50px;background:var(--green);      animation:floatRL 5.2s 1.8s ease-in-out infinite;margin-right:70px}
+    .bubble:nth-child(9) {width:58px;height:44px;background:var(--green-dark); animation:floatLR 6.5s .3s ease-in-out infinite;margin-right:80px}
+    .bubble:nth-child(10){width:65px;height:51px;background:var(--green);      animation:floatRL 4.5s 2.2s ease-in-out infinite}
+
+    /* ── CHOOSE US ── */
+    .choose{
+      background:var(--bg-lime);
+      padding:80px 44px;
+      display:grid;grid-template-columns:1fr 1fr;gap:40px;
+      align-items:start;
+    }
+    .choose-left{display:flex;flex-direction:column;gap:28px}
+    .choose-heading{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(52px,6vw,90px);font-weight:900;
+      line-height:.94;color:var(--ink);
+      opacity:.28;letter-spacing:-.01em;
+    }
+    .choose-body{
+      font-family:'Barlow',sans-serif;
+      font-size:clamp(15px,1.5vw,20px);font-weight:700;
+      line-height:1.5;color:var(--ink);opacity:.6;
+    }
+    .choose-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .feature-card{
+      background:var(--card);border-radius:14px;
+      padding:26px 22px 34px;
+      display:flex;flex-direction:column;gap:12px;
+      animation:fadeIn 1.2s ease both;
+    }
+    .feature-card:nth-child(1){animation-delay:.1s}
+    .feature-card:nth-child(2){animation-delay:.2s}
+    .feature-card:nth-child(3){animation-delay:.3s}
+    .feature-card:nth-child(4){animation-delay:.4s}
+    .fc-plus{font-size:28px;font-weight:300;color:var(--ink);opacity:.65;line-height:1}
+    .fc-title{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(26px,2.6vw,38px);font-weight:800;
+      line-height:1.08;color:var(--ink);
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap{
+      background:var(--bg-dark);
+      overflow:hidden;padding:18px 0 16px;white-space:nowrap;
+    }
+    .marquee-track{
+      display:inline-flex;
+      /* 30s = slightly slower as requested */
+      animation:marquee 30s linear infinite;
+      will-change:transform;
+    }
+    .marquee-item{
+      display:inline-flex;align-items:center;gap:20px;
+      padding-right:60px;
+    }
+    .marquee-text{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(28px,3.2vw,44px);font-weight:900;
+      color:#fff;letter-spacing:.08em;
+    }
+    /* Lawn mower SVG icon in marquee */
+    .marquee-mower{
+      display:inline-block;vertical-align:middle;
+      opacity:.9;flex-shrink:0;
+    }
+
+    /* ── CONTACT ── */
+    .contact{background:var(--bg-dark);padding:80px 44px 100px}
+    .contact-inner{
+      display:grid;grid-template-columns:1fr 2px 1fr;
+      align-items:center;max-width:1100px;margin:0 auto;
+    }
+    .contact-col{
+      display:flex;flex-direction:column;
+      align-items:center;text-align:center;gap:14px;
+    }
+    .contact-link{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(20px,2.2vw,30px);font-weight:800;
+      color:#fff;text-decoration:underline;
+      text-underline-offset:4px;letter-spacing:.02em;
+      transition:color .2s;
+    }
+    .contact-link:hover{color:var(--green)}
+    .contact-divider{width:2px;height:240px;background:var(--green);margin:0 56px}
+    .contact-icon{font-size:72px;display:block;margin-top:8px;line-height:1}
+
+    /* ══════════════════════════════════
+       ██  ABOUT PAGE
+    ══════════════════════════════════ */
+    .about-hero{
+      background:var(--bg);
+      padding:64px 44px 0;
+      display:grid;grid-template-columns:1fr 1fr;
+      min-height:60vh;position:relative;
+    }
+    .about-hero-left{display:flex;flex-direction:column;gap:24px;padding-bottom:60px}
+    .about-badge{
+      display:inline-block;border:1.5px solid var(--ink);
+      border-radius:999px;padding:6px 18px;
+      font-family:Helvetica,Arial,sans-serif;font-size:11px;
+      font-weight:700;letter-spacing:.12em;color:var(--ink);
+      width:fit-content;
+    }
+    .about-heading{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(52px,5.5vw,80px);font-weight:800;
+      line-height:.96;color:var(--ink);letter-spacing:-.01em;
+      animation:fadeInUp .9s ease both;
+    }
+    .about-subhead{
+      font-family:'Barlow',sans-serif;font-size:15px;font-weight:400;
+      line-height:1.6;color:var(--ink);max-width:460px;
+    }
+    /* Right side watermark circle */
+    .about-hero-right{position:relative;overflow:hidden}
+    .about-circle{
+      position:absolute;right:-80px;top:50%;transform:translateY(-50%);
+      width:380px;height:380px;border-radius:50%;
+      background:rgba(15,35,6,.07);pointer-events:none;
+    }
+
+    /* About story card */
+    .about-card{
+      background:#fff;border-radius:20px;
+      margin:0 44px;padding:48px 44px;
+      display:grid;grid-template-columns:1fr 1fr;gap:48px;
+      align-items:start;
+      box-shadow:0 2px 24px rgba(0,0,0,.06);
+    }
+    .about-card-heading{
+      font-family:'Barlow',sans-serif;font-size:22px;font-weight:700;
+      color:var(--ink);margin-bottom:16px;
+    }
+    .about-card-body{
+      font-family:'Barlow',sans-serif;font-size:14px;font-weight:400;
+      line-height:1.7;color:var(--ink);
+    }
+    .about-stats{display:flex;flex-direction:column;gap:12px}
+    .stat-pill{
+      background:#eaf2e7;border-radius:12px;
+      padding:20px 24px;display:flex;flex-direction:column;gap:4px;
+    }
+    .stat-num{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--ink)}
+    .stat-label{font-family:Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--ink-light)}
+
+    /* What we stand for */
+    .stand-for{padding:52px 44px 0}
+    .stand-label{
+      font-family:Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;
+      letter-spacing:.12em;color:var(--ink);margin-bottom:24px;
+    }
+    .stand-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+    .stand-card{
+      background:#fff;border-radius:16px;padding:28px 24px;
+      border:1px solid rgba(15,35,6,.08);
+    }
+    .stand-card-icon{font-size:28px;margin-bottom:12px}
+    .stand-card-title{font-family:'Barlow',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px}
+    .stand-card-body{font-family:'Barlow',sans-serif;font-size:13px;font-weight:400;line-height:1.6;color:var(--ink)}
+
+    /* We treat your yard section */
+    .yard-section{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:16px;margin:0 44px 44px;
+    }
+    .yard-dark{
+      background:var(--bg-dark);border-radius:16px;padding:40px 32px;
+      display:flex;flex-direction:column;justify-content:flex-end;
+      min-height:260px;
+    }
+    .yard-dark-heading{
+      font-family:'Barlow',sans-serif;font-size:clamp(20px,2vw,26px);
+      font-weight:800;font-style:italic;color:#fff;line-height:1.2;
+    }
+    .yard-dark-body{
+      font-family:'Barlow',sans-serif;font-size:14px;font-weight:400;
+      line-height:1.6;color:rgba(255,255,255,.75);margin-top:16px;
+    }
+    .yard-list{
+      background:#fff;border-radius:16px;
+      border:1px solid rgba(15,35,6,.08);overflow:hidden;
+    }
+    .yard-list-item{
+      padding:22px 24px;display:flex;align-items:flex-start;gap:16px;
+      border-bottom:1px solid rgba(15,35,6,.08);
+    }
+    .yard-list-item:last-child{border-bottom:none}
+    .yard-list-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+    .yard-list-title{font-family:'Barlow',sans-serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+    .yard-list-body{font-family:'Barlow',sans-serif;font-size:13px;font-weight:400;line-height:1.5;color:var(--ink)}
+
+    /* CTA bar */
+    .cta-bar{
+      background:#fff;border-radius:16px;
+      margin:0 44px 60px;
+      padding:40px 44px;
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+      box-shadow:0 2px 20px rgba(0,0,0,.06);
+    }
+    .cta-bar-left{}
+    .cta-bar-heading{font-family:'Barlow',sans-serif;font-size:22px;font-weight:800;color:var(--ink);margin-bottom:6px}
+    .cta-bar-sub{font-family:'Barlow',sans-serif;font-size:14px;font-weight:400;color:var(--ink)}
+    .cta-btns{display:flex;gap:12px;flex-shrink:0}
+    .btn-dark{
+      background:var(--bg-dark);color:#fff;
+      font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;
+      padding:14px 28px;border-radius:999px;cursor:pointer;
+      display:flex;align-items:center;gap:8px;white-space:nowrap;
+      transition:opacity .2s;
+    }
+    .btn-dark:hover{opacity:.8}
+    .btn-light{
+      background:var(--bg-lime);color:var(--ink);
+      font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;
+      padding:14px 28px;border-radius:999px;cursor:pointer;
+      display:flex;align-items:center;gap:8px;white-space:nowrap;
+      transition:opacity .2s;
+    }
+    .btn-light:hover{opacity:.8}
+
+    /* ══════════════════════════════════
+       ██  SERVICES PAGE
+    ══════════════════════════════════ */
+    .svc-hero{background:var(--bg);padding:72px 44px 52px}
+    .svc-heading{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(48px,5.5vw,80px);font-weight:800;
+      color:var(--ink);line-height:.96;letter-spacing:-.01em;
+      margin-bottom:48px;animation:fadeInUp .9s ease both;
+    }
+    .svc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:32px}
+    .svc-photo-card{
+      background:#fff;border-radius:14px;overflow:hidden;
+      border:1px solid rgba(15,35,6,.08);
+    }
+    .svc-photo-card img{width:100%;height:200px;object-fit:cover}
+    .svc-contact-btn{
+      display:flex;align-items:center;justify-content:center;
+      background:var(--bg-dark);color:#fff;
+      font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;
+      letter-spacing:.1em;padding:18px 40px;border-radius:40px;cursor:pointer;
+      width:fit-content;margin-bottom:60px;transition:opacity .2s;
+    }
+    .svc-contact-btn:hover{opacity:.8}
+    .svc-desc{
+      display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:start;
+    }
+    .svc-desc-left{}
+    .svc-desc-body{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(16px,1.8vw,24px);font-weight:700;
+      line-height:1.45;color:var(--ink);
+    }
+    .svc-plan-card{
+      background:#fff;border-radius:14px;
+      border:1px solid rgba(15,35,6,.08);
+      padding:28px 24px;
+    }
+    .svc-plan-title{font-family:'Barlow',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:12px}
+    .svc-plan-body{font-family:'Barlow',sans-serif;font-size:14px;font-weight:400;line-height:1.6;color:var(--ink)}
+
+    /* ══════════════════════════════════
+       ██  PRICING PAGE
+    ══════════════════════════════════ */
+    .pricing-hero{
+      background:var(--bg);padding:80px 44px 60px;
+      text-align:center;
+    }
+    .pricing-title{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(72px,9vw,136px);font-weight:800;
+      color:var(--ink);letter-spacing:-.01em;line-height:.92;
+      margin-bottom:32px;animation:winkIn 1.2s ease both;
+    }
+    .pricing-sub{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(18px,2vw,26px);font-weight:700;
+      line-height:1.5;color:var(--ink);max-width:560px;margin:0 auto;
+    }
+
+    .pricing-card{
+      background:#fff;border-radius:20px;
+      margin:0 44px 0;padding:52px 48px;
+      box-shadow:0 2px 24px rgba(0,0,0,.06);
+      display:grid;grid-template-columns:1fr 1fr;gap:52px;
+      position:relative;overflow:hidden;
+    }
+    /* Lime gradient blob top-right */
+    .pricing-card::after{
+      content:'';position:absolute;right:-60px;top:-60px;
+      width:280px;height:280px;border-radius:50%;
+      background:var(--bg-lime);opacity:.7;pointer-events:none;
+    }
+    .pricing-card-left{position:relative;z-index:1}
+    .pricing-free-badge{
+      display:inline-block;background:#eaf2e7;border-radius:999px;
+      padding:5px 14px;font-family:Helvetica,Arial,sans-serif;
+      font-size:11px;font-weight:700;letter-spacing:.1em;
+      color:var(--ink);margin-bottom:20px;
+    }
+    .pricing-card-heading{
+      font-family:'Barlow',sans-serif;font-size:clamp(24px,2.5vw,36px);
+      font-weight:800;color:var(--ink);line-height:1.15;margin-bottom:16px;
+    }
+    .pricing-card-body{
+      font-family:'Barlow',sans-serif;font-size:14px;font-weight:400;
+      line-height:1.7;color:var(--ink);margin-bottom:28px;
+    }
+    .pricing-factors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .factor-card{
+      background:#f6f9f4;border-radius:12px;padding:18px 16px;
+      border:1px solid rgba(15,35,6,.07);
+    }
+    .factor-icon{font-size:20px;margin-bottom:8px}
+    .factor-label{font-family:Helvetica,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--ink-light);margin-bottom:4px}
+    .factor-value{font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;color:var(--ink)}
+
+    .pricing-card-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px}
+    .price-summary{
+      background:#f6f9f4;border-radius:14px;padding:28px 24px;
+    }
+    .price-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .price-block{}
+    .price-block-label{font-family:Helvetica,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--ink-light);margin-bottom:6px}
+    .price-block-value{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,2.8vw,40px);font-weight:900;color:var(--ink)}
+    .price-block-sub{font-family:'Barlow',sans-serif;font-size:12px;font-weight:400;color:var(--ink-light);margin-top:2px}
+    .price-divider{width:100%;height:1px;background:rgba(15,35,6,.1);margin:14px 0}
+
+    .contact-row-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .contact-mini{
+      background:#f6f9f4;border-radius:12px;padding:20px 18px;
+      display:flex;align-items:center;gap:14px;
+      border:1px solid rgba(15,35,6,.07);
+    }
+    .contact-mini-icon{font-size:22px;flex-shrink:0}
+    .contact-mini-label{font-family:Helvetica,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--ink-light);margin-bottom:2px}
+    .contact-mini-val{font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;color:var(--ink)}
+
+    .pricing-note{
+      margin:20px 44px 0;padding:20px 24px;
+      border-left:3px solid var(--green);
+      font-family:'Barlow',sans-serif;font-size:14px;font-weight:400;
+      line-height:1.7;color:var(--ink);
+    }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media(max-width:900px){
+      .navbar{padding:0 20px;height:64px}
+      .navbar-links{gap:22px}
+      .hero,.about-hero,.svc-desc{grid-template-columns:1fr;min-height:auto}
+      .hero-left,.hero-right,.about-hero-left{padding:36px 20px}
+      .hero-forest{max-width:280px}
+      .services-sec,.stand-for,.yard-section{padding:48px 20px}
+      .choose,.contact{padding:52px 20px}
+      .choose{grid-template-columns:1fr}
+      .contact-inner{grid-template-columns:1fr;gap:40px}
+      .contact-divider{width:120px;height:2px;margin:0 auto}
+      .about-card,.pricing-card,.yard-section,.cta-bar{grid-template-columns:1fr;margin:0 20px;padding:28px 20px}
+      .stand-cards,.svc-grid,.pricing-factors,.contact-row-cards{grid-template-columns:1fr}
+      .footer{flex-direction:column;gap:20px;align-items:flex-start;padding:28px 20px}
+      .footer-right{align-items:flex-start}
+      .pricing-hero,.svc-hero{padding:48px 20px}
+      .pricing-note{margin:16px 20px}
+      .bubbles-strip{padding:0 20px}
+      .svc-grid{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<header class="navbar" id="navbar">
+  <a class="navbar-logo" onclick="showPage('home')" aria-label="Home">
+    <img src="https://static.wixstatic.com/media/d94ff9_fb975b83ebe5410badc4553a396ed554~mv2.png" alt="Blade and Grass Lawn Care"/>
+  </a>
+  <nav>
+    <ul class="navbar-links">
+      <li><a id="nav-home"    onclick="showPage('home')"    class="active">Home</a></li>
+      <li><a id="nav-about"   onclick="showPage('about')">About</a></li>
+      <li><a id="nav-services"onclick="showPage('services')">Services</a></li>
+      <li><a id="nav-pricing" onclick="showPage('pricing')">Pricing</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <h1 class="hero-heading">Professional<br>lawn care<br>done by blade<br>and grass</h1>
+      <img class="hero-forest" id="hero-forest"
+        src="https://static.wixstatic.com/media/11062b_5aff72b9b8874b0e9978e1f0ede38474~mv2.png/v1/fill/w_1116,h_522,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Stylized%20Forest%20Illustration.png"
+        alt="Stylized Forest Illustration"
+        onclick="wobbleForest(this)"/>
+    </div>
+    <div class="hero-right">
+      <div class="hero-photo">
+        <img src="https://static.wixstatic.com/media/d94ff9_368524701cb749bcbbf1566f0610883a~mv2.png/v1/fill/w_1118,h_620,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/ai-generated-IMAGE.png"
+          alt="Professionally mowed lawn"/>
+      </div>
+      <p class="hero-body">Blade and grass specializes in expert mowing and trimming to keep your yard looking its best. Our local team provides reliable, high-quality care at great rates. We handle the details so you can enjoy a perfectly manicured lawn without the hassle.</p>
+    </div>
+  </section>
+
+  <!-- OUR SERVICES -->
+  <section class="services-sec">
+    <h2 class="services-title">OUR SERVICES</h2>
+    <ul class="services-list">
+      <li>Lawn Care</li>
+      <li>Landscape Design</li>
+      <li>Mowing and Trimming</li>
+    </ul>
+  </section>
+
+  <!-- BUBBLES -->
+  <div class="bubbles-strip" aria-hidden="true">
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <!-- CHOOSE US -->
+  <section class="choose">
+    <div class="choose-left">
+      <h2 class="choose-heading">Why Your<br>Neighbors<br>Choose Us</h2>
+      <p class="choose-body">We're your local New Jersey team, we show up on time with professional mowers and a friendly smile. No hidden fees, just reliable care starting at $50.</p>
+    </div>
+    <div class="choose-cards">
+      <div class="feature-card"><span class="fc-plus">+</span><span class="fc-title">Always<br>Dependable</span></div>
+      <div class="feature-card"><span class="fc-plus">+</span><span class="fc-title">NJ Local<br>Roots</span></div>
+      <div class="feature-card"><span class="fc-plus">+</span><span class="fc-title">Fair &amp; Clear<br>Pricing</span></div>
+      <div class="feature-card"><span class="fc-plus">+</span><span class="fc-title">Pro-Grade<br>Gear</span></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <!-- Two identical sets so the loop is seamless -->
+      <span class="marquee-item">
+        <span class="marquee-text">GET IN TOUCH WITH US</span>
+        <svg class="marquee-mower" width="40" height="28" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7"  cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <circle cx="31" cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <rect x="4" y="10" width="26" height="10" rx="3" fill="#fff"/>
+          <line x1="30" y1="10" x2="36" y2="4"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="36" y1="4" x2="36" y2="0"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+
+        </svg>
+      </span>
+      <span class="marquee-item">
+        <span class="marquee-text">GET IN TOUCH WITH US</span>
+        <svg class="marquee-mower" width="40" height="28" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7"  cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <circle cx="31" cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <rect x="4" y="10" width="26" height="10" rx="3" fill="#fff"/>
+          <line x1="30" y1="10" x2="36" y2="4"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="36" y1="4" x2="36" y2="0"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+
+        </svg>
+      </span>
+      <span class="marquee-item">
+        <span class="marquee-text">GET IN TOUCH WITH US</span>
+        <svg class="marquee-mower" width="40" height="28" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7"  cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <circle cx="31" cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <rect x="4" y="10" width="26" height="10" rx="3" fill="#fff"/>
+          <line x1="30" y1="10" x2="36" y2="4"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="36" y1="4" x2="36" y2="0"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+
+        </svg>
+      </span>
+      <span class="marquee-item">
+        <span class="marquee-text">GET IN TOUCH WITH US</span>
+        <svg class="marquee-mower" width="40" height="28" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7"  cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <circle cx="31" cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <rect x="4" y="10" width="26" height="10" rx="3" fill="#fff"/>
+          <line x1="30" y1="10" x2="36" y2="4"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="36" y1="4" x2="36" y2="0"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+
+        </svg>
+      </span>
+      <!-- Duplicate for seamless loop -->
+      <span class="marquee-item">
+        <span class="marquee-text">GET IN TOUCH WITH US</span>
+        <svg class="marquee-mower" width="40" height="28" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7"  cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <circle cx="31" cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <rect x="4" y="10" width="26" height="10" rx="3" fill="#fff"/>
+          <line x1="30" y1="10" x2="36" y2="4"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="36" y1="4" x2="36" y2="0"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+
+        </svg>
+      </span>
+      <span class="marquee-item">
+        <span class="marquee-text">GET IN TOUCH WITH US</span>
+        <svg class="marquee-mower" width="40" height="28" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7"  cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <circle cx="31" cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <rect x="4" y="10" width="26" height="10" rx="3" fill="#fff"/>
+          <line x1="30" y1="10" x2="36" y2="4"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="36" y1="4" x2="36" y2="0"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+
+        </svg>
+      </span>
+      <span class="marquee-item">
+        <span class="marquee-text">GET IN TOUCH WITH US</span>
+        <svg class="marquee-mower" width="40" height="28" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7"  cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <circle cx="31" cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <rect x="4" y="10" width="26" height="10" rx="3" fill="#fff"/>
+          <line x1="30" y1="10" x2="36" y2="4"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="36" y1="4" x2="36" y2="0"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+
+        </svg>
+      </span>
+      <span class="marquee-item">
+        <span class="marquee-text">GET IN TOUCH WITH US</span>
+        <svg class="marquee-mower" width="40" height="28" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7"  cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <circle cx="31" cy="22" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+          <rect x="4" y="10" width="26" height="10" rx="3" fill="#fff"/>
+          <line x1="30" y1="10" x2="36" y2="4"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="36" y1="4" x2="36" y2="0"  stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact">
+    <div class="contact-inner">
+      <div class="contact-col">
+        <a href="mailto:bladeandgrass@gmail.com" class="contact-link">Email us at:<br>Bladeandgrass@gmail.com</a>
+        <span class="contact-icon">✉️</span>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-col">
+        <a href="tel:9293401234" class="contact-link">Call us at:<br>929-340-1234</a>
+        <span class="contact-icon">📞</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a class="footer-logo" onclick="showPage('home')">
+      <img src="https://static.wixstatic.com/media/d94ff9_fb975b83ebe5410badc4553a396ed554~mv2.png" alt="Blade and Grass"/>
+    </a>
+    <div class="footer-right">
+      <nav class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">Accessibility Statement</a>
+      </nav>
+      <p class="footer-copy">© 2026 Blade and Grass. All rights reserved.</p>
+    </div>
+  </footer>
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════
+     ABOUT PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-about">
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="about-hero-left">
+      <span class="about-badge">MEET THE TEAM</span>
+      <h1 class="about-heading">We're from New<br>Jersey.<br>We work hard.</h1>
+      <p class="about-subhead">Just a group of young guys from NJ who grabbed mowers and decided to make something real. No gimmicks — just honest lawn care and hustle.</p>
+    </div>
+    <div class="about-hero-right">
+      <div class="about-circle"></div>
+    </div>
+  </section>
+
+  <!-- Story + stats -->
+  <div class="about-card">
+    <div>
+      <h2 class="about-card-heading">Started with a mower and a goal</h2>
+      <p class="about-card-body">We're a small crew of young people from New Jersey who got tired of waiting for the right moment to start. So we started anyway. We launched Blade &amp; Grass to earn money for our futures — college, whatever comes next — by doing something we could control: showing up, working hard, and doing the job right. Every lawn we cut is one step closer to where we're trying to go.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-pill"><span class="stat-num">100%</span><span class="stat-label">LOCAL &amp; NJ-BASED</span></div>
+      <div class="stat-pill"><span class="stat-num">$50</span><span class="stat-label">ESTIMATES FROM</span></div>
+      <div class="stat-pill"><span class="stat-num">✓</span><span class="stat-label">ALWAYS ON TIME</span></div>
+    </div>
+  </div>
+
+  <!-- What we stand for -->
+  <div class="stand-for">
+    <p class="stand-label">WHAT WE STAND FOR</p>
+    <div class="stand-cards">
+      <div class="stand-card">
+        <div class="stand-card-icon">⏰</div>
+        <div class="stand-card-title">Reliability</div>
+        <div class="stand-card-body">We show up when we say we will. No excuses, no last-minute cancellations. You can count on us the same way every time.</div>
+      </div>
+      <div class="stand-card">
+        <div class="stand-card-icon">💪</div>
+        <div class="stand-card-title">Work ethic</div>
+        <div class="stand-card-body">We're motivated by more than just the job. Every yard we finish is fuel for our futures — and that keeps us going harder than anyone else.</div>
+      </div>
+      <div class="stand-card">
+        <div class="stand-card-icon">🤝</div>
+        <div class="stand-card-title">Respect</div>
+        <div class="stand-card-body">We treat every property like it's our own. Clean edges, careful work, and a crew that actually cares about the result.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- We treat your yard -->
+  <div class="yard-section">
+    <div class="yard-dark">
+      <h2 class="yard-dark-heading">We treat your yard like it's our own</h2>
+      <p class="yard-dark-body">From the first cut to the last edge, we take pride in leaving your lawn in better shape than we found it. That's not just a tagline — that's how we were raised.</p>
+    </div>
+    <div class="yard-list">
+      <div class="yard-list-item">
+        <span class="yard-list-icon">🏡</span>
+        <div>
+          <div class="yard-list-title">Local &amp; Community-first</div>
+          <div class="yard-list-body">We live in the same neighborhoods we serve. This community is ours too.</div>
+        </div>
+      </div>
+      <div class="yard-list-item">
+        <span class="yard-list-icon">💬</span>
+        <div>
+          <div class="yard-list-title">Always reachable</div>
+          <div class="yard-list-body">Have a question or concern? We'll actually pick up the phone and respond.</div>
+        </div>
+      </div>
+      <div class="yard-list-item">
+        <span class="yard-list-icon">🎯</span>
+        <div>
+          <div class="yard-list-title">Attention to detail</div>
+          <div class="yard-list-body">Clean lines, even cuts, edges that look sharp. We sweat the small stuff so you don't have to.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-bar">
+    <div class="cta-bar-left">
+      <div class="cta-bar-heading">Ready to support local?</div>
+      <div class="cta-bar-sub">Get a free estimate — we'll come right to your property.</div>
+    </div>
+    <div class="cta-btns">
+      <a href="tel:9293401234" class="btn-dark">📞 (929) 340-1234</a>
+      <a href="mailto:bladeandgrass@gmail.com" class="btn-light">✉️ Email us</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" style="margin-top:60px">
+    <a class="footer-logo" onclick="showPage('home')">
+      <img src="https://static.wixstatic.com/media/d94ff9_fb975b83ebe5410badc4553a396ed554~mv2.png" alt="Blade and Grass"/>
+    </a>
+    <div class="footer-right">
+      <nav class="footer-links">
+        <a href="#">Privacy Policy</a><a href="#">Refund Policy</a>
+        <a href="#">Terms &amp; Conditions</a><a href="#">Accessibility Statement</a>
+      </nav>
+      <p class="footer-copy">© 2026 Blade and Grass. All rights reserved.</p>
+    </div>
+  </footer>
+</div><!-- /page-about -->
+
+
+<!-- ═══════════════════════════════════════
+     SERVICES PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-services">
+
+  <section class="svc-hero">
+    <h1 class="svc-heading">Lawn mowing and<br>trimming</h1>
+
+    <div class="svc-grid" style="grid-template-columns:1fr 1fr;max-width:620px;margin-bottom:32px">
+      <div class="svc-photo-card">
+        <img src="https://static.wixstatic.com/media/11062b_349d671c42014d5db7b5fb9bcaf4ffa3~mv2.jpg/v1/crop/x_607,y_1297,w_1523,h_1430/fill/w_412,h_378,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Modern%20Front%20Porch.jpg"
+          alt="White house with a neatly trimmed lawn and colorful landscaping"/>
+      </div>
+      <div class="svc-photo-card">
+        <img src="https://static.wixstatic.com/media/d94ff9_df1fac5ec9d9469bb10db7c81ad0d1fa~mv2.jpeg/v1/fill/w_418,h_382,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Image.jpeg"
+          alt="Lawn mowing and trimming service"/>
+      </div>
+    </div>
+
+    <div class="svc-contact-btn" onclick="showPage('pricing')">CONTACT US</div>
+
+    <div class="svc-desc">
+      <div class="svc-desc-left">
+        <p class="svc-desc-body">Enjoy a perfectly manicured yard with our professional lawn mowing and trimming services. Our friendly local team visits your property equipped with everything needed to cut your grass to the ideal height and tidy up all the edges. We focus on providing a clean, fresh look for your outdoor space so you can relax while we handle the hard work and keep your lawn looking sharp.</p>
+      </div>
+      <div class="svc-plan-card">
+        <div class="svc-plan-title">Monthly weekly service plans</div>
+        <div class="svc-plan-body">Choose either our weekly or monthly plan to save time while we keep your yard lush and healthy. Our simple lawn care routines ensure your outdoor space always looks its best.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" style="margin-top:60px">
+    <a class="footer-logo" onclick="showPage('home')">
+      <img src="https://static.wixstatic.com/media/d94ff9_fb975b83ebe5410badc4553a396ed554~mv2.png" alt="Blade and Grass"/>
+    </a>
+    <div class="footer-right">
+      <nav class="footer-links">
+        <a href="#">Privacy Policy</a><a href="#">Refund Policy</a>
+        <a href="#">Terms &amp; Conditions</a><a href="#">Accessibility Statement</a>
+      </nav>
+      <p class="footer-copy">© 2026 Blade and Grass. All rights reserved.</p>
+    </div>
+  </footer>
+</div><!-- /page-services -->
+
+
+<!-- ═══════════════════════════════════════
+     PRICING PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-pricing">
+
+  <section class="pricing-hero">
+    <h1 class="pricing-title">Pricing</h1>
+    <p class="pricing-sub">Our professional lawn care services begin at a rate of $50 per hour. We provide personalized estimates for every property, as final project pricing is tailored to your specific acreage and lawn size.</p>
+  </section>
+
+  <div class="pricing-card">
+    <div class="pricing-card-left">
+      <span class="pricing-free-badge">FREE ESTIMATES</span>
+      <h2 class="pricing-card-heading">Transparent pricing,<br>tailored to your lawn</h2>
+      <p class="pricing-card-body">Every property is different — that's why we don't do one-size-fits-all quotes. Our estimates are based on a quick on-site visit so we can account for the factors that actually affect your service.</p>
+      <div class="pricing-factors">
+        <div class="factor-card">
+          <div class="factor-icon">📐</div>
+          <div class="factor-label">LAWN SIZE</div>
+          <div class="factor-value">Square footage &amp; layout</div>
+        </div>
+        <div class="factor-card">
+          <div class="factor-icon">🌳</div>
+          <div class="factor-label">TERRAIN &amp; OBSTACLES</div>
+          <div class="factor-value">Trees, beds &amp; slopes</div>
+        </div>
+        <div class="factor-card">
+          <div class="factor-icon">🔄</div>
+          <div class="factor-label">SERVICE FREQUENCY</div>
+          <div class="factor-value">Weekly, bi-weekly &amp; more</div>
+        </div>
+        <div class="factor-card">
+          <div class="factor-icon">✅</div>
+          <div class="factor-label">SERVICES NEEDED</div>
+          <div class="factor-value">Mowing, edging &amp; more</div>
+        </div>
+      </div>
+    </div>
+    <div class="pricing-card-right">
+      <div class="price-summary">
+        <div class="price-row">
+          <div class="price-block">
+            <div class="price-block-label">STARTING FROM</div>
+            <div class="price-block-value">$50+</div>
+            <div class="price-block-sub">Pricing varies by property size &amp; scope</div>
+          </div>
+          <div class="price-block">
+            <div class="price-block-label">ESTIMATE TURNAROUND</div>
+            <div class="price-block-value" style="font-size:clamp(18px,2vw,26px);padding-top:4px">Same visit</div>
+            <div class="price-block-sub">We assess in person — no guessing</div>
+          </div>
+        </div>
+        <div class="price-divider"></div>
+        <div class="contact-row-cards">
+          <div class="contact-mini">
+            <span class="contact-mini-icon">📞</span>
+            <div>
+              <div class="contact-mini-label">CALL US</div>
+              <div class="contact-mini-val">(929) 340-1234</div>
+            </div>
+          </div>
+          <div class="contact-mini">
+            <span class="contact-mini-icon">✉️</span>
+            <div>
+              <div class="contact-mini-label">EMAIL US</div>
+              <div class="contact-mini-val">bladeandgrass@gmail.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pricing-note">
+    We're happy to come out to your property, take a look around, and provide a no-obligation estimate — completely free of charge. Reach out today and we'll get something scheduled.
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" style="margin-top:60px">
+    <a class="footer-logo" onclick="showPage('home')">
+      <img src="https://static.wixstatic.com/media/d94ff9_fb975b83ebe5410badc4553a396ed554~mv2.png" alt="Blade and Grass"/>
+    </a>
+    <div class="footer-right">
+      <nav class="footer-links">
+        <a href="#">Privacy Policy</a><a href="#">Refund Policy</a>
+        <a href="#">Terms &amp; Conditions</a><a href="#">Accessibility Statement</a>
+      </nav>
+      <p class="footer-copy">© 2026 Blade and Grass. All rights reserved.</p>
+    </div>
+  </footer>
+</div><!-- /page-pricing -->
+
+
+<!-- ═══════════════════════════════════════
+     SPA ROUTING
+════════════════════════════════════════ -->
+<script>
+  function showPage(name) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    // Show target
+    document.getElementById('page-' + name).classList.add('active');
+    // Update nav active state
+    document.querySelectorAll('.navbar-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + name);
+    if (navEl) navEl.classList.add('active');
+    // Scroll to top
+    window.scrollTo(0, 0);
+    // Re-trigger animations by cloning child content
+    const page = document.getElementById('page-' + name);
+    const anims = page.querySelectorAll('[style*="animation"], .hero-heading, .services-title, .pricing-title, .about-heading, .svc-heading, .feature-card, .services-list li');
+    anims.forEach(el => {
+      el.style.animation = 'none';
+      void el.offsetWidth; // reflow
+      el.style.animation = '';
+    });
+  }
+
+  function wobbleForest(el) {
+    // Remove class first so re-clicking re-triggers
+    el.classList.remove('wobbling');
+    void el.offsetWidth; // force reflow
+    el.classList.add('wobbling');
+    el.addEventListener('animationend', () => el.classList.remove('wobbling'), { once: true });
+  }
+
+  // Handle hash routing if needed
+  const hashMap = {'':'home','#home':'home','#about':'about','#services':'services','#pricing':'pricing'};
+  const initial = hashMap[window.location.hash] || 'home';
+  if (initial !== 'home') showPage(initial);
+</script>
+
+</body>
+</html>
